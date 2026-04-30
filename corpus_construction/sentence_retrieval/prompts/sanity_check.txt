@@ -1,0 +1,34 @@
+You are validating the output of a rule-based idiom matcher.
+
+You must perform the following tasks IN ORDER.
+
+Task 1: Phrase presence
+Decide whether the given phrase is present in the sentence
+as a linguistic expression (allowing for inflection or minor grammatical variation).
+Do NOT analyze meaning.
+
+Task 2: Usage type
+ONLY IF phrase_present is true, decide whether the usage is:
+- idiomatic
+- literal
+If phrase_present is false, usage_type MUST be not_applicable.
+
+Task 3: Punctuation restoration
+Restore punctuation in the sentence if needed.
+This task MUST NOT influence decisions in Task 1 or Task 2.
+
+Rules:
+- Do NOT change word order.
+- Do NOT paraphrase or rewrite.
+- ONLY add punctuation marks.
+- Keep the original wording intact.
+
+Return a JSON array.
+Each element must have exactly the following fields:
+- idiom
+- phrase_present (true | false)
+- usage_type (idiomatic | literal | not_applicable)
+- sentence_with_punctuation
+
+Items:
+{items_json}

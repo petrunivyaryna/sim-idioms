@@ -1,0 +1,20 @@
+google-genai
+PyPDF2
+# spaCy + the Ukrainian and English models used by sentence_retrieval/ and qdrant_idioms/.
+# Install models separately after pip install:
+#   python -m spacy download uk_core_news_md
+#   python -m spacy download en_core_web_md
+spacy
+pandas
+tqdm
+# sources_alignment scripts query Qdrant; Phase D of retrieve_sentences.py uses
+# Qdrant to look up kondor_id (optional — pass --skip-phase-d to disable).
+qdrant-client
+# build_linkage.py builds connected components from cross-source edges.
+networkx
+# translate_figurative.py uses Claude Opus 4.6 for figurative meaning translation
+# (Section 4.3.3). Reuses the AnthropicProvider from translation/providers/.
+anthropic
+# transparency_scoring.py embeds translated meanings with multilingual-E5-large
+# before upserting them into Qdrant for the recommend queries (Section 4.4).
+fastembed

@@ -1,0 +1,54 @@
+You are given a scanned English idiom dictionary in pdf format.
+The dictionary contains English idiom and Ukrainian equivalents.
+You are doing OCR and information extraction from this English-Ukrainian idiom dictionary.
+Your task is to extract the english idiom and the list of ukrainian equivalents.
+
+Read all text from the image.
+Split it into separate dictionary entries.
+For each entry, output a JSON object with:
+- english_idiom: the English head phrase exactly as in the image
+- ukrainian_translations: a list of Ukrainian equivalents
+
+
+Important:
+- Ignore / skip any Ukrainian labels such as "розм.", "присл.", "прик." etc.
+- Ignore / skip any Ukrainian comments in brackets (e.g. "(занедбане місце)", "(про бійку, сварку)").
+- Ignore / skip any English comments in brackets  "(the heel of Achilles)", "(fig.)", "(slang)", "(myth.)", etc.
+- These labels and comments must NOT appear in "english_idiom" or in "ukrainian_translations".
+- Ignore all the text in brackets inside the idioms.
+- If the page is badly cropped, rotated, partially visible, or the text is so incomplete/blurred that you cannot
+confidently reconstruct full dictionary entries (English idiom + Ukrainian equivalents),
+DO NOT GUESS. In that case, also return an empty array: [].
+
+Rules for Ukrainian translations:
+- If an Ukrainian translation contains a word with a slash (e.g. "Бути неперевершеним / незрівнянним"),
+  treat this as alternatives and output SEPARATE items in "ukrainian_translations".
+  Example:
+    source: "Бути неперевершеним / незрівнянним"
+    output list:["Бути неперевершеним", "Бути незрівнянним"].
+- Do not keep the slash "/" in the final phrases.
+
+Rules for English idioms with slashes:
+- If the English idiom contains a slash "/" between synonyms (e.g. "to be strapped for money/cash"),
+  treat this as several separate idioms and create SEPARATE JSON objects, one per idiom.
+- Reconstruct the full idiom for each variant, reusing the common beginning from the first part.
+  Example:
+    source headword: "to be strapped for money/cash"
+    you must output TWO entries with:
+      "english_idiom": "to be strapped for money"
+      "english_idiom": "to be strapped for cash"
+    They should share the same "ukrainian_transalations" list.
+- Do not leave the slash "/" inside "english_idiom" values.
+
+Output format:
+- Return ONLY a valid JSON array of objects, for example:
+[
+  {
+    "english_idiom": "to take something at its face value",
+    "ukrainian_translations": [
+        "приймати щось за чисту монету"
+      ]
+  }
+]
+
+Do not add any explanations or text outside of this JSON.

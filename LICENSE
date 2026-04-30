@@ -1,0 +1,86 @@
+SimIdioms — multi-licensed release
+==================================
+
+This repository contains code, derived data, and pointers to third-party
+content released under different terms. Read each section before redistributing
+or building on this work.
+
+-----------------------------------------------------------------------------
+1. CODE
+-----------------------------------------------------------------------------
+
+All code in this repository (everything under `corpus_construction/`,
+`translation/`, `evaluation/judge.py`, `evaluation/judge_validation.ipynb`,
+`evaluation/notebooks/`, `figures/regenerate_figures.py`, and any other `.py`
+or `.ipynb` files) is released under the MIT license:
+
+    MIT License
+
+    Copyright (c) 2026 Yaryna Petruniv
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+
+-----------------------------------------------------------------------------
+2. ENGLISH-SIDE CORPUS CONTENT AND CLUSTER STRUCTURE
+-----------------------------------------------------------------------------
+
+English idiom strings, figurative meanings, and example sentences derived from
+the MIDAS corpus (Kim et al., 2025), plus the cluster-graph structure
+(`sim_idioms.jsonl`, `sim_idioms_with_figurative.jsonl` English fields, and the
+linkage edges in `corpus_construction/sources_alignment/`) are released under
+
+    Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+    https://creativecommons.org/licenses/by-sa/4.0/
+
+This inherits from the MIDAS license. Any portion that originates from
+Wiktionary remains governed by CC BY-SA 4.0 with attribution to the original
+Wiktionary entries, redistribution under the same license, and explicit
+indication of any modifications.
+
+-----------------------------------------------------------------------------
+3. UKRAINIAN-SIDE CORPUS CONTENT
+-----------------------------------------------------------------------------
+
+Ukrainian idiom strings, figurative meanings, and usage examples derived from:
+
+  - "Ukrainian-English and English-Ukrainian Phraseological Dictionary"
+    (Horot et al., 2024), Condor Publishing House. https://condor-books.com.ua/
+  - "Dictionary of Phraseological Units of the Ukrainian Language"
+    (Bilonozhenko et al., 2003).
+
+are included **with the explicit permission of the respective publishers**
+and are provided **STRICTLY FOR ACADEMIC RESEARCH USE**.
+
+This portion of the corpus is NOT licensed under CC BY-SA 4.0 and is NOT
+covered by the MIT license above. It may not be redistributed, mirrored, or
+used for commercial purposes without separate permission. Anyone wishing to
+use this portion for any non-academic purpose, including commercial
+applications, must contact Condor Publishing House directly.
+
+-----------------------------------------------------------------------------
+4. THIRD-PARTY DATA NOT INCLUDED
+-----------------------------------------------------------------------------
+
+The following resources are referenced by the corpus-construction pipeline but
+are NOT redistributed in this repository:
+
+  - The original scanned PDFs of the Condor and Bilonozhenko dictionaries.
+  - The UberText fiction subset (Chaplynskyi, 2023).
+
+Obtain these directly from the original publishers/sources.

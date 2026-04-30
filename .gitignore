@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local API keys
+.env
+
+# Editor
+.vscode/
+.idea/
+
+# Bulky resources excluded from public release
+# (see LICENSE — these are not ours to redistribute)
+corpus_construction/dictionaries/*.pdf
+corpus_construction/dictionaries/ubertext_fiction.txt
+corpus_construction/ocr/chunks_bilonozhenko/
+corpus_construction/ocr/chunks_kondor/
+
+# Qdrant local snapshots (regenerable)
+corpus_construction/qdrant_idioms/qdrant_storage/

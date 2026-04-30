@@ -1,0 +1,6 @@
+Translate the following text from {source_lang} to {target_lang}.
+This text is an example usage of the idiom "{idiom}".
+Use this context to produce an accurate and natural translation.
+Output only the translation, nothing else.
+
+{text}

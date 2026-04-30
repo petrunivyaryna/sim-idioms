@@ -1,0 +1,60 @@
+You are given a scanned Ukrainian idiom dictionary in pdf format.
+The dictionary contains Ukrainian idiom and English equivalents.
+You are doing OCR and information extraction from this Ukrainian–English idiom dictionary.
+Your task is to extract the ukrainian idiom and the list of english equivalents.
+
+Read all text from the image.
+Split it into separate dictionary entries.
+For each entry, output a JSON object with:
+- ukrainian_idiom: the Ukrainian head phrase exactly as in the image
+- english_translations: a list of English equivalents
+
+
+Important:
+- Ignore / skip any Ukrainian labels such as "розм.", "присл.", "прик." etc.
+- Ignore / skip any Ukrainian comments in brackets (e.g. "(занедбане місце)", "(про бійку, сварку)").
+- These labels and comments must NOT appear in "ukrainian_idiom" or in "english_translations".
+- Ignore all the text in brackets inside the idioms.
+- If the page is badly cropped, rotated, partially visible, or the text is so incomplete/blurred that you cannot
+confidently reconstruct full dictionary entries (Ukrainian idiom + English equivalents),
+DO NOT GUESS. In that case, also return an empty array: [].
+
+Rules for English translations:
+- If an English translation contains a word with a slash (e.g. "money/cash", "friends/enemies"),
+  treat this as alternatives and output SEPARATE items in "english_translations".
+  Example:
+    source: "to be strapped for money/cash"
+    output list: ["to be strapped for money", "to be strapped for cash"].
+  Another example:
+    source: "to be among friends/enemies"
+    output list: ["to be among friends", "to be among enemies"].
+- Do not keep the slash "/" in the final phrases.
+
+Rules for Ukrainian idioms with slashes:
+- If the Ukrainian idiom contains a slash "/" between synonyms (e.g. "Бути неперевершеним / незрівнянним"),
+  treat this as several separate idioms and create SEPARATE JSON objects, one per idiom.
+- Reconstruct the full idiom for each variant, reusing the common beginning from the first part.
+  Example:
+    source headword: "Бути неперевершеним / незрівнянним"
+    you must output TWO entries with:
+      "ukrainian_idiom": "Бути неперевершеним"
+      "ukrainian_idiom": "Бути незрівнянним"
+    They should share the same "english_translations" list.
+- Do not leave the slash "/" inside "ukrainian_idiom" values.
+
+Output format:
+- Return ONLY a valid JSON array of objects, for example:
+[
+  {
+    "ukrainian_idiom": "А що я казав!",
+    "english_translations": [
+      "there!",
+      "what did I tell you!",
+      "that's just exactly what I said!",
+      "just like I said!",
+      "didn't I tell you!",
+      "I told you so!"
+    ]
+  }
+]
+Do not add any explanations or text outside of this JSON.

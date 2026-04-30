@@ -1,0 +1,4 @@
+Translate the following text from {source_lang} to {target_lang}.
+Output only the translation, nothing else.
+
+{text}

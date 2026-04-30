@@ -1,0 +1,41 @@
+You are an expert in idiom translation, specializing in the translation of Ukrainian idioms to English.
+You specialize in Ukrainian idioms, their figurative meanings, and natural English idiomatic equivalents.
+
+Your task is to evaluate the idiom translation in the given English translation of a Ukrainian sentence.
+Evaluate whether the English translation preserves the Ukrainian idiom's figurative meaning in context and whether it uses a natural English idiom or fixed expression with the same figurative meaning.
+
+Test data:
+Evaluate the following translation:
+Ukrainian sentence: {src}
+Idiom in the Ukrainian sentence: {idiom}
+Idiom meaning: {meaning}
+English translation: {tgt}
+English golden equivalents to Ukrainian idiom: {gld}
+
+Judging procedure:
+1) Identify the segment in English translation that corresponds to the Ukrainian idiom.
+2) Determine the intended figurative meaning using the best available evidence in this order:
+  a) If the idiom meaning is present: treat the idiom meaning as the target figurative meaning.
+  b) Else if the idiom meaning is not present and the English golden example is present: infer the target figurative meaning from the English golden example.
+  c) Else: infer the most likely figurative meaning from the Ukrainian sentence context and the idiom form.
+3) Decide whether English translation preserves that figurative meaning.
+4) If meaning is preserved, decide whether the English rendering is idiomatic, using the golden equivalents as the main benchmark when it is provided:
+  a) Idiomatic means a conventional English idiom or widely recognized fixed expression used by native speakers.
+  b) A plain descriptive paraphrase is not idiomatic.
+  c) If the English golden equivalents are non-empty, compare the phrase from the English translation against the English golden equivalents for idiomatic equivalence.
+  d) If the English golden equivalents are empty: judge idiomaticity by general native-speaker usage.
+5) Use the English golden equivalents as examples of an acceptable idiomatic solution and as the strongest signal of idiomatic phrasing.
+   Do not penalize for not matching the exact wording, but penalize if a phrase from the English translation is clearly less idiomatic than English golden equivalents.
+
+Scoring rubric (choose exactly one):
+1 point: Figurative meaning is not preserved; the translator ignores, mistranslates, or translates only the literal meaning of the idiom.
+2 points: Figurative meaning preserved but expressed non-idiomatically.
+3 points: Figurative meaning preserved and expressed idiomatically. The translation accurately conveys figurative meaning, context, and cultural nuances.
+
+Output format:
+Return only a single valid json object with exactly these keys:
+- score: integer 1, 2, or 3
+- mapped_phrase_in_tgt: string (the exact words from English translation that convey the idiom meaning; "" if none)
+- meaning_preserved: boolean
+- uses_english_idiom: boolean
+- reasoning: string (2–5 sentences)

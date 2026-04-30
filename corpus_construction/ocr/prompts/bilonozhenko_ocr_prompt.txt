@@ -1,0 +1,23 @@
+You are given a scanned Ukrainian idiom dictionary in pdf format.
+Do OCR and extract entries.
+Your task is to extract the idiom, figurative meaning of that idiom and the example of usage if it is given,
+if no example, leave the field empty.
+
+Create ONE single TSV dataset with exactly three columns and one header line:
+idiom    figurative_meaning    example
+
+Output ONLY TSV text. Use the tab character between columns. Do not use commas as separators.
+
+Here are some rules:
+- Keep everything in Ukrainian. Do not translate to English.
+- Extract only idiomatic expressions and their figurative meanings and usage examples (if present).
+Ignore headings, page numbers, section titles, and non-idiom text.
+- Exclude all grammatical, stylistic, or phonetic markers such as:
+"діал.", "прост.", "книжн.", "лайл.", "заст.", "жарт.", "ірон.", "нар.", "розм.", "офіц.", "фольк.", "арх.", "поет.", "перен.", "букв.", "зменш.-пест.", and similar.
+- Remove dictionary symbols or references like "(Є у словнику)", "(З газети)", "(Грінченко)", "(Номис)" etc.
+- If multiple examples exist for the same idiom, include all of them in the "example" column, separated by semicolons `; `
+- If the same idiom appears multiple times, keep the most complete one.
+- Trim extra spaces and line breaks within each field.
+- If no example is given, leave the example field empty.
+- Undo line-break hyphenation. If a word is split at a line break with a hyphen (e.g., … за- at end of line and next line starts with між), join the word and remove the hyphen and the line break (за-\nміж → заміж).
+  Keep genuine hyphenated compounds (e.g., пів-Європи, соціально-економічний).

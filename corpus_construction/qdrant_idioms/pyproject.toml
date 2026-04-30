@@ -1,0 +1,36 @@
+[project]
+name = "vector-idioms"
+version = "0.3.0"
+description = ""
+authors = [
+    {name = "Iuliia Makogon",email = "iuliia.makogon@zasio.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11, <3.15"
+dependencies = [
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "qdrant-client[fastembed] (>=1.16.0,<2.0.0)",
+    "pandas (>=2.3.3,<3.0.0)",
+    "tqdm (>=4.67.1,<5.0.0)",
+    "spacy (>=3.8.11,<4.0.0)",
+    "ipykernel (>=7.1.0,<8.0.0)",
+    "uk_core_news_md @ https://github.com/explosion/spacy-models/releases/download/uk_core_news_md-3.8.0/uk_core_news_md-3.8.0.tar.gz",  
+    "en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0.tar.gz",  
+    "pyarrow (>=22.0.0,<23.0.0)",  
+    "scikit-learn (>=1.7.2,<2.0.0)",  
+    "openpyxl (>=3.1.5,<4.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "vector_idioms", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "notebook (>=7.5.0,<8.0.0)",
+    "ipykernel (>=7.1.0,<8.0.0)",
+    "ipywidgets (>=8.1.8,<9.0.0)"
+]

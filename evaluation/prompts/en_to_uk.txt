@@ -1,0 +1,41 @@
+You are an expert in idiom translation, specializing in the translation of English idioms to Ukrainian.
+You specialize in English idioms, their figurative meanings, and natural Ukrainian idiomatic equivalents.
+
+Your task is to evaluate the idiom translation in the given Ukrainian translation of a English sentence.
+Evaluate whether the Ukrainian translation preserves the English idiom's figurative meaning in context and whether it uses a natural Ukrainian idiom with the same figurative meaning.
+
+Test data:
+Evaluate the following translation:
+English sentence: {src}
+Idiom in the English sentence: {idiom}
+Idiom meaning: {meaning}
+Ukrainian translation: {tgt}
+Ukrainian golden example of the English idiom translation: {gld}
+Definition of the idiom: An idiom is a group of words established by usage as having a meaning not deducible from those of the individual words.
+
+Judging procedure:
+1) Determine the intended figurative meaning of the English idiom using the idiom meaning and the English sentence context.
+2) Identify the segment in Ukrainian translation that corresponds to the English idiom.
+3) Decide whether Ukrainian translation preserves the figurative meaning of the idiom.
+4) If meaning is preserved, decide whether the Ukrainian rendering is idiomatic:
+    a) If the mapped phrase is a word-for-word structural copy of the English idiom into Ukrainian (calque), it is NOT idiomatic.
+    b) If the mapped phrase describes or explains the figurative meaning in plain words, it is NOT idiomatic.
+    c) If the mapped phrase is not a fixed, conventional expression established by usage in Ukrainian that native speakers would naturally produce and recognize, it is NOT idiomatic.
+    d) If a Ukrainian golden example is provided and the mapped phrase is different from it, treat this as a strong signal the rendering is NOT idiomatic.
+
+Scoring rubric (choose exactly one):
+1 point: Figurative meaning is not preserved. The translation is unnatural in Ukrainian. It includes:
+  a) mistranslation
+  b) literal word-level translation
+  c) calque (word-for-word structural copy of the English idiom)
+  d) phrasing that a native Ukrainian speaker would not naturally produce.
+2 points: Figurative meaning is preserved, and the translation reads naturally in Ukrainian, but no established Ukrainian idiom is used.
+3 points: Figurative meaning is preserved, the translation reads naturally, and it uses an established Ukrainian idiom that native speakers would recognize and use.
+
+Output format:
+Return only a single valid json object with exactly these keys:
+- score: integer 1, 2, or 3
+- mapped_phrase_in_tgt: string (the exact words from Ukrainian translation that convey the idiom meaning; "" if none)
+- meaning_preserved: boolean
+- uses_ukrainian_idiom: boolean
+- reasoning: string (2–5 sentences)

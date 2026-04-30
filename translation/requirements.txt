@@ -1,0 +1,7 @@
+openai
+google-genai
+anthropic
+transformers
+torch
+vllm
+tqdm
